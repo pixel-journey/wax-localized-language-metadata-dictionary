@@ -13,3 +13,9 @@ export function phrase(table: Readonly<Record<string, string>>, locale: string):
   if (locale !== "en" && typeof local === "string" && local.trim() !== "") return { text: local.trim(), locale };
   return { text: english.trim(), locale: "en" };
 }
+
+/** True when the requested locale is not the locale that supplied the text. No dictionary is fetched. */
+export function usedFallback(table: Readonly<Record<string, string>>, locale: string): boolean {
+  const row = phrase(table, locale);
+  return row.locale !== locale;
+}
